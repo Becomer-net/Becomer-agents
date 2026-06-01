@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "becomer-agents"
+version = "0.1.0"
+description = "Multi-tenant agent memory framework powered by BECOMER — zero tokens, any LLM"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+keywords = ["llm", "memory", "agents", "langchain", "multi-agent", "ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "becomer>=0.1.2",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+langchain = ["langchain>=0.2", "langchain-openai>=0.1"]
+all = ["langchain>=0.2", "langchain-openai>=0.1"]
+
+[project.urls]
+Homepage = "https://becomer.net"
+Documentation = "https://becomer.net/docs.html"
+Repository = "https://github.com/Becomer-net/Becomer.net"
+
+[tool.setuptools.packages.find]
+include = ["becomer_agents*"]

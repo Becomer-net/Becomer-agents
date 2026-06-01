@@ -1,0 +1,10 @@
+becomer>=0.1.2
+rich>=13.0
+
+[all]
+langchain>=0.2
+langchain-openai>=0.1
+
+[langchain]
+langchain>=0.2
+langchain-openai>=0.1

@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+becomer_agents/__init__.py
+becomer_agents/memory.py
+becomer_agents/namespace.py
+becomer_agents/pipeline.py
+becomer_agents/visual.py
+becomer_agents.egg-info/PKG-INFO
+becomer_agents.egg-info/SOURCES.txt
+becomer_agents.egg-info/dependency_links.txt
+becomer_agents.egg-info/requires.txt
+becomer_agents.egg-info/top_level.txt
