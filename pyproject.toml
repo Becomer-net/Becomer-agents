@@ -7,16 +7,19 @@ name = "becomer-agents"
 version = "0.1.0"
 description = "Multi-tenant agent memory framework powered by BECOMER — zero tokens, any LLM"
 readme = "README.md"
-license = "MIT"
+license = {text = "MIT"}
 requires-python = ">=3.10"
-keywords = ["llm", "memory", "agents", "langchain", "multi-agent", "ai"]
+authors = [{name = "Becomer", email = "hello@becomer.net"}]
+keywords = ["llm", "memory", "agents", "langchain", "multi-agent", "ai", "agent-framework", "persistent-memory"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
 ]
 dependencies = [
     "becomer>=0.1.2",
@@ -25,12 +28,28 @@ dependencies = [
 
 [project.optional-dependencies]
 langchain = ["langchain>=0.2", "langchain-openai>=0.1"]
+dev = ["pytest>=7.0", "pytest-cov>=4.0", "black>=23.0", "flake8>=6.0", "mypy>=1.0"]
 all = ["langchain>=0.2", "langchain-openai>=0.1"]
 
 [project.urls]
 Homepage = "https://becomer.net"
 Documentation = "https://becomer.net/docs.html"
-Repository = "https://github.com/Becomer-net/Becomer.net"
+Repository = "https://github.com/Becomer-net/Becomer-Agents"
+"Bug Tracker" = "https://github.com/Becomer-net/Becomer-Agents/issues"
 
 [tool.setuptools.packages.find]
 include = ["becomer_agents*"]
+
+[tool.black]
+line-length = 120
+target-version = ['py310', 'py311', 'py312']
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]

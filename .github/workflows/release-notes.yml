@@ -1,0 +1,19 @@
+name: Generate Release Notes
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  release-notes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Check release tag
+        run: |
+          echo "Release published: ${{ github.event.release.tag_name }}"
+          echo "Release name: ${{ github.event.release.name }}"

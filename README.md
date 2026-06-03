@@ -1,5 +1,10 @@
 # becomer-agents
 
+[![PyPI version](https://badge.fury.io/py/becomer-agents.svg)](https://badge.fury.io/py/becomer-agents)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Build Status](https://github.com/Becomer-net/Becomer-Agents/workflows/Test%20%26%20Lint/badge.svg)](https://github.com/Becomer-net/Becomer-Agents/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 Multi-tenant agent memory framework powered by [BECOMER](https://becomer.net).
 
 Zero tokens per recall. Any LLM. Shared memory across agents without message passing.
@@ -170,6 +175,9 @@ pip install becomer-agents
 
 # With LangChain support
 pip install "becomer-agents[langchain]"
+
+# With dev tools (testing, linting)
+pip install "becomer-agents[dev]"
 ```
 
 Requires Python 3.10+.
@@ -206,11 +214,23 @@ Memory layer: [BECOMER API](https://becomer.net) — 94.4% LongMemEval, zero tok
 
 ---
 
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+## Security
+
+For security issues, see [SECURITY.md](SECURITY.md).
+
 ## Links
 
 - BECOMER API: [becomer.net](https://becomer.net)
 - Docs: [becomer.net/docs.html](https://becomer.net/docs.html)
 - Free API key: [becomer.net/signup.html](https://becomer.net/signup.html)
 - GitHub: [github.com/Becomer-net/Becomer.net](https://github.com/Becomer-net/Becomer.net)
+- Issues: [Report a bug](https://github.com/Becomer-net/Becomer-Agents/issues)
+- Discussions: [Ask a question](https://github.com/Becomer-net/Becomer-Agents/discussions)
 
-MIT License
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.
