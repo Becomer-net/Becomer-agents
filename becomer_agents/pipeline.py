@@ -5,9 +5,11 @@ These orchestrate agents using BECOMER namespaces for shared memory
 without message passing between agents.
 """
 from __future__ import annotations
+
 import time
-from typing import Callable, List, Optional, Any
-from .namespace import PipelineNamespaces, AgentNamespace
+from typing import Any, Callable, List, Optional
+
+from .namespace import AgentNamespace, PipelineNamespaces
 from .visual import PipelineVisualizer
 
 
@@ -45,10 +47,14 @@ class MultiAgentPipeline:
         self.task_id = task_id
         self.ns = PipelineNamespaces(api_key, task_id, roles)
         self.visualize = visualize
-        self._viz = PipelineVisualizer(
-            title=title or f"Pipeline: {task_id}",
-            task_id=task_id,
-        ) if visualize else None
+        self._viz = (
+            PipelineVisualizer(
+                title=title or f"Pipeline: {task_id}",
+                task_id=task_id,
+            )
+            if visualize
+            else None
+        )
 
     def run(self, task: str, agents: dict[str, Callable]) -> dict:
         """
@@ -129,10 +135,14 @@ class SelfImprovingPipeline:
         self.ns = PipelineNamespaces(api_key, task_id, roles=["learner"])
         self._iteration = 0
         self.visualize = visualize
-        self._viz = PipelineVisualizer(
-            title=title or f"Self-Improving: {task_id}",
-            task_id=task_id,
-        ) if visualize else None
+        self._viz = (
+            PipelineVisualizer(
+                title=title or f"Self-Improving: {task_id}",
+                task_id=task_id,
+            )
+            if visualize
+            else None
+        )
 
     def run_iteration(
         self,

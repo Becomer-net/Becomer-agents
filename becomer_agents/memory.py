@@ -5,16 +5,19 @@ Drop-in replacement for any LangChain memory class.
 Enforces atomic storage and specific recall per BECOMER best practices.
 """
 from __future__ import annotations
+
 from typing import Any, Dict, List, Optional
+
 from becomer import Client
 
 try:
     from langchain.memory import BaseMemory
     from langchain.schema import BaseMessage
+
     LANGCHAIN_AVAILABLE = True
 except ImportError:
     LANGCHAIN_AVAILABLE = False
-    BaseMemory = object   # fallback so class definition doesn't break
+    BaseMemory = object  # fallback so class definition doesn't break
 
 
 class BecomerMemory(BaseMemory):
@@ -76,7 +79,7 @@ class BecomerMemory(BaseMemory):
             self._mem.store(f"Assistant responded: {ai_output[:300]}")
 
     def clear(self) -> None:
-        self._mem.sync()   # consolidate before clearing
+        self._mem.sync()  # consolidate before clearing
         self._mem.forget()
 
 
@@ -106,7 +109,9 @@ class BecomerAgentMemory(BaseMemory):
         memory_key: str = "agent_memory",
     ):
         if not LANGCHAIN_AVAILABLE:
-            raise ImportError("pip install langchain  — required for BecomerAgentMemory")
+            raise ImportError(
+                "pip install langchain  — required for BecomerAgentMemory"
+            )
         self._mem = Client(api_key, user_id=agent_id)
         self._agent_id = agent_id
         self._top_k = top_k
@@ -136,7 +141,9 @@ class BecomerAgentMemory(BaseMemory):
         memories = self._mem.recall(query, top_k=self._top_k)
         if not memories:
             return ""
-        return "Relevant context from memory:\n" + "\n".join(f"• {m}" for m in memories)
+        return "Relevant context from memory:\n" + "\n".join(
+            f"• {m}" for m in memories
+        )
 
     def clear(self) -> None:
         self._mem.sync()

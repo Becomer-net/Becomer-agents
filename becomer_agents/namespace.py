@@ -8,15 +8,14 @@ Composes two dimensions into one BECOMER user_id:
 Dot (.) is valid in BECOMER's sanitize_user_tag (alphanumeric + -_.@+).
 Max tag length 128 chars enforced here.
 """
-import time
-import os
 import json
+import os
+import time
 import urllib.request
-from typing import Optional, List
+from typing import List, Optional
 
-
-_RATE_DELAY = 0.35   # ~170 req/min max; stays under Pro 120 req/min safely
-                     # Free tier (20 req/min): caller should set BECOMER_RATE_DELAY=3.5
+_RATE_DELAY = 0.35  # ~170 req/min max; stays under Pro 120 req/min safely
+# Free tier (20 req/min): caller should set BECOMER_RATE_DELAY=3.5
 
 
 def _delay():
@@ -29,6 +28,7 @@ class _ScopedClient:
     Thin REST client that injects user_id into every request body.
     Self-contained — no SDK version dependency.
     """
+
     def __init__(self, api_key: str, user_id: str, base_url: str = "https://becomer.net"):
         self._key = api_key
         self._user_id = user_id
@@ -37,8 +37,12 @@ class _ScopedClient:
     def _post(self, path: str, body: dict, _retry: bool = True) -> dict:
         payload = json.dumps({**body, "user_id": self._user_id}).encode()
         req = urllib.request.Request(
-            self._base + path, data=payload,
-            headers={"Authorization": f"Bearer {self._key}", "Content-Type": "application/json"},
+            self._base + path,
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {self._key}",
+                "Content-Type": "application/json",
+            },
             method="POST",
         )
         try:
@@ -114,7 +118,11 @@ class AgentNamespace:
 
     @property
     def stats(self) -> dict:
-        return {"namespace": self.namespace, "stores": self._stores, "recalls": self._recalls}
+        return {
+            "namespace": self.namespace,
+            "stores": self._stores,
+            "recalls": self._recalls,
+        }
 
 
 class SharedNamespace(AgentNamespace):

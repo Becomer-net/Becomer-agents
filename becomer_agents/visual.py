@@ -4,30 +4,32 @@ Rich-based terminal visualization for BECOMER agent pipelines.
 Shows live memory activity, agent namespaces, and performance metrics.
 """
 from __future__ import annotations
-from typing import List, Optional
+
 from datetime import datetime
+from typing import List, Optional
 
 try:
+    from rich import box
+    from rich.columns import Columns
     from rich.console import Console
+    from rich.live import Live
     from rich.panel import Panel
+    from rich.rule import Rule
     from rich.table import Table
     from rich.text import Text
-    from rich.live import Live
-    from rich.columns import Columns
-    from rich.rule import Rule
-    from rich import box
+
     RICH_AVAILABLE = True
 except ImportError:
     RICH_AVAILABLE = False
 
 console = Console(force_terminal=True) if RICH_AVAILABLE else None
 
-GOLD   = "bold yellow"
-MUTED  = "dim white"
-GREEN  = "bold green"
-CYAN   = "bold cyan"
-RED    = "bold red"
-WHITE  = "white"
+GOLD = "bold yellow"
+MUTED = "dim white"
+GREEN = "bold green"
+CYAN = "bold cyan"
+RED = "bold red"
+WHITE = "white"
 
 
 def _check_rich():
@@ -55,7 +57,9 @@ class MemoryEvent:
         elif self.op == "result":
             t.append("  ↳      ", style=MUTED)
         t.append(f"[{self.namespace}]  ", style=MUTED)
-        t.append(self.content[:80] + ("…" if len(self.content) > 80 else ""), style=WHITE)
+        t.append(
+            self.content[:80] + ("…" if len(self.content) > 80 else ""), style=WHITE
+        )
         return t
 
 
@@ -82,10 +86,19 @@ class PipelineVisualizer:
 
     def _banner(self):
         console.print()
-        console.print(Rule(f"[bold yellow]  BECOMER  [/bold yellow] {self.title}", style="yellow dim"))
+        console.print(
+            Rule(
+                f"[bold yellow]  BECOMER  [/bold yellow] {self.title}",
+                style="yellow dim",
+            )
+        )
         if self.task_id:
-            console.print(f"  [dim]task_id:[/dim] [yellow]{self.task_id}[/yellow]", end="  ")
-            console.print(f"[dim]time:[/dim] [white]{datetime.now().strftime('%H:%M:%S')}[/white]")
+            console.print(
+                f"  [dim]task_id:[/dim] [yellow]{self.task_id}[/yellow]", end="  "
+            )
+            console.print(
+                f"[dim]time:[/dim] [white]{datetime.now().strftime('%H:%M:%S')}[/white]"
+            )
         console.print()
 
     def start(self):
@@ -113,7 +126,9 @@ class PipelineVisualizer:
 
     def log_agent_start(self, role: str, namespace: str):
         console.print()
-        console.print(f"  [bold yellow]▶[/bold yellow] [bold white]{role.upper()}[/bold white]  [dim]{namespace}[/dim]")
+        console.print(
+            f"  [bold yellow]▶[/bold yellow] [bold white]{role.upper()}[/bold white]  [dim]{namespace}[/dim]"
+        )
 
     def log_agent_done(self, role: str, output: str):
         console.print(f"  [bold green]✓[/bold green] [dim]{role}[/dim]  {output[:100]}")

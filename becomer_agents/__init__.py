@@ -30,7 +30,7 @@ from .visual import PipelineVisualizer, print_memory_map
 try:
     from .memory import BecomerMemory, BecomerAgentMemory
 except ImportError:
-    pass   # langchain not installed — that's fine
+    pass  # langchain not installed — that's fine
 
 __version__ = "0.1.0"
 __all__ = [
