@@ -207,17 +207,27 @@ Isolation is enforced at the database level by BECOMER, not just application cod
 
 ---
 
-## Run the demo
+## Getting Started
 
-Works with a BECOMER key only — no LLM keys needed:
+### 1. Install the package
+```bash
+pip install becomer-agents
+```
 
+### 2. Get a BECOMER API key
+Get a free API key at [becomer.net/signup.html](https://becomer.net/signup.html).
+
+**Pricing:**
+- **Free tier:** 1,000 API calls/month (no credit card required)
+- **Paid plans:** Start at $9/month for higher usage
+- See full [pricing details](https://becomer.net/pricing)
+
+### 3. Run the demo
 ```bash
 pip install becomer-agents rich
 export BECOMER_API_KEY=bcm_your-key-here
 python examples/demo.py
 ```
-
-Get a free key at [becomer.net/signup.html](https://becomer.net/signup.html) (1,000 calls/month free).
 
 ---
 
@@ -298,19 +308,28 @@ Memory layer: [BECOMER API](https://becomer.net) — 94.4% LongMemEval, zero tok
 ## FAQ
 
 **Q: How much does it cost?**
-A: Free tier includes 1,000 API calls/month. Paid plans start at $9/month. See [becomer.net/pricing](https://becomer.net/pricing).
+A: BECOMER API uses a paid model:
+- **Free tier:** 1,000 API calls/month (no card required)
+- **Paid plans:** Start at $9/month
+- Each `store()` and `recall()` counts as one API call
+- See [pricing details](https://becomer.net/pricing)
 
 **Q: Is my data private?**
 A: Yes. BECOMER uses database-level isolation and encryption. Your memory never goes through an LLM. See [Security](https://becomer.net/security).
 
 **Q: Can I use it with [my LLM provider]?**
-A: Yes. Becomer-agents works with every LLM: OpenAI, Anthropic, open-source, self-hosted, etc.
+A: Yes. Becomer-agents works with every LLM: OpenAI, Anthropic, open-source, self-hosted, etc. The memory layer is LLM-agnostic.
 
 **Q: What if I want to self-host?**
 A: BECOMER API is cloud-only currently, but the `becomer-agents` client is fully open source (MIT). You can fork it and adapt the memory layer.
 
 **Q: How do I migrate from LangChain memory?**
 A: Drop-in replacement: just swap your memory class for `BecomerMemory`. No other code changes needed.
+
+**Q: Will I exceed the free tier?**
+A: Typical usage:
+- 100 store/recall operations/month = ~0.03 calls/day = well under 1,000 calls/month ✅
+- 1,000+ operations/month = Upgrade to paid plan recommended
 
 ---
 
